@@ -1,6 +1,21 @@
 KnHttp Change Log
 ==========
 
+Version 5.0.2 *(2026-12-01)*
+----------------------------
+* **Compromised certificates blocked:** the 8 compromised eMudhra intermediate CA certificates are now rejected by OkHttp 5.5.1 and by Conscrypt 2.9.0+ (whose certificate blocklist is now enabled on Android), on every device, with or without Google Play services.
+
+### Build & Environment
+
+* **Gradle Update:** Upgraded Gradle wrapper from 9.8.2 to 9.9.3.
+* **AGP Update:** Upgraded Android Gradle Plugin from 9.4.1 to 9.5.3.
+* **Robolectric** (unit tests): Upgraded from `4.17` to `4.18.1`.
+
+### Dependencies
+
+* **OkHttp:** Upgraded from `5.5.0` to `5.5.1` (includes `okhttp` and `okhttp-brotli`)
+* **Conscrypt Android:** Upgraded from `2.7.0` to `2.10.0` (BoringSSL update, certificate blocklist; the key exchange stays X25519 by default, X25519MLKEM768 opt-in)
+
 Version 5.0.1 *(2026-10-29)*
 ----------------------------
 * **Faster startup:** OkHttp 5's androidx.startup initializer detects the platform on the main thread, before `Application.onCreate()`. KnHttp replaces it with its own initializer, which gives OkHttp its context from a background thread. On a Galaxy A21s this removes 20 to 30 ms of main-thread work in release builds, and about 270 ms in debug builds.

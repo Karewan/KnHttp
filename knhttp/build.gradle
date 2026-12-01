@@ -4,7 +4,7 @@ plugins {
 }
 
 // Single source of truth for the library version (BuildConfig, default User-Agent and publication)
-def knHttpVersion = '5.0.1'
+def knHttpVersion = '5.0.2'
 // JitPack publishes the requested tag, commit or branch: it passes it with -Pversion
 def publicationVersion = project.version.toString() in ['', 'unspecified'] ? knHttpVersion : project.version.toString()
 

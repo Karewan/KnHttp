@@ -39,7 +39,7 @@ android {
 }
 
 dependencies {
-	implementation 'com.github.Karewan:KnHttp:5.0.1'
+	implementation 'com.github.Karewan:KnHttp:5.0.2'
 }
 ```
 
@@ -342,7 +342,7 @@ The `KnImageLoader` memory cache costs nothing until first used.
 
 ```java
 KnHttp.enableLogging(Level.HEADERS);  // Logcat, tag "KnHttp" (default level: BASIC)
-KnHttp.setUserAgent("MyApp/1.0");     // Default "KnHttp/5.0.1". Precedence: User-Agent header > setUserAgent() per request > global
+KnHttp.setUserAgent("MyApp/1.0");     // Default "KnHttp/5.0.2". Precedence: User-Agent header > setUserAgent() per request > global
 KnHttp.shutDown();                    // Cancels everything, releases the threads and idle connections
 ```
 
